@@ -1,8 +1,8 @@
 package org.codehaus.mojo.natives.compiler;
 
 import java.io.File;
+import java.util.Locale;
 
-import org.codehaus.plexus.util.Os;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -13,7 +13,7 @@ class CompilerUtilTest {
     void getObjectFileFromSourceWithNoExtension() {
         File source;
 
-        if (Os.isFamily("windows")) {
+        if (System.getProperty("os.name").toLowerCase(Locale.ROOT).startsWith("windows")) {
             source = new File("..\\dir1\\dir2\\fileWithoutExtenstion");
         } else {
             source = new File("../dir1/dir2/fileWithoutExtenstion");

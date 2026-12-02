@@ -2,11 +2,13 @@ package org.codehaus.mojo.natives.msvc;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.HashMap;
 import java.util.Map;
 
 import org.codehaus.mojo.natives.NativeBuildException;
-import org.codehaus.plexus.util.FileUtils;
 import org.codehaus.plexus.util.cli.Commandline;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -63,10 +65,7 @@ class AbstractCommunityEnvFactoryTest {
     }
 
     private File createCommunityDir(boolean isFile) throws IOException {
-        File tempDir = FileUtils.createTempFile("test", "dir", null);
-        if (!tempDir.mkdir()) {
-            fail("Failed to create temporary directory");
-        }
+        File tempDir = Files.createTempDirectory("test").toFile();
         File tempCommunityFile = new File(tempDir, "Community");
         if (isFile) {
             if (!tempCommunityFile.createNewFile()) {
@@ -77,8 +76,8 @@ class AbstractCommunityEnvFactoryTest {
                 fail("Failed to create Community directory");
             }
         }
-        FileUtils.forceDeleteOnExit(tempDir);
-        FileUtils.forceDeleteOnExit(tempCommunityFile);
+        tempDir.deleteOnExit();
+        tempCommunityFile.deleteOnExit();
         return tempCommunityFile;
     }
 }
@@ -103,7 +102,8 @@ class CommunityEnvFactoryMock extends AbstractCommunityEnvFactory {
     @Override
     protected Map<String, String> executeCommandLine(Commandline command) throws NativeBuildException {
         try {
-            recordedCommandFile = FileUtils.fileRead(command.getLiteralExecutable());
+            recordedCommandFile =
+                    new String(Files.readAllBytes(Paths.get(command.getLiteralExecutable())), StandardCharsets.UTF_8);
         } catch (IOException e) {
             throw new NativeBuildException("Failed to capture file output");
         }

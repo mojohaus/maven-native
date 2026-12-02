@@ -51,8 +51,6 @@ import org.codehaus.mojo.natives.manager.JavahManager;
 import org.codehaus.mojo.natives.manager.NoSuchNativeProviderException;
 import org.codehaus.plexus.archiver.util.DefaultFileSet;
 import org.codehaus.plexus.archiver.zip.ZipArchiver;
-import org.codehaus.plexus.util.FileUtils;
-import org.codehaus.plexus.util.StringUtils;
 
 /**
  * Generate JNI include files based on a set of class names.
@@ -253,7 +251,7 @@ public class NativeJavahMojo extends AbstractNativeMojo {
             archiver.setDestFile(this.incZipFile);
             archiver.createArchive();
 
-            if (StringUtils.isBlank(this.classifier)) {
+            if (this.classifier == null || this.classifier.trim().isEmpty()) {
                 projectHelper.attachArtifact(this.project, INCZIP_TYPE, null, this.incZipFile);
             } else {
                 projectHelper.attachArtifact(this.project, INCZIP_TYPE, this.classifier, this.incZipFile);
@@ -348,7 +346,7 @@ public class NativeJavahMojo extends AbstractNativeMojo {
                 while (zipEntries.hasMoreElements()) {
                     ZipEntry zipEntry = zipEntries.nextElement();
 
-                    if ("class".equals(FileUtils.extension(zipEntry.getName()))) {
+                    if (zipEntry.getName().endsWith(".class")) {
                         ClassParser parser = new ClassParser(artifact.getFile().getPath(), zipEntry.getName());
 
                         JavaClass clazz = parser.parse();

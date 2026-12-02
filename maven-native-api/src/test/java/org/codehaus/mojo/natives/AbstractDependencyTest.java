@@ -24,26 +24,34 @@
 package org.codehaus.mojo.natives;
 
 import java.io.File;
-import java.io.FileOutputStream;
 import java.io.IOException;
-
-import org.codehaus.plexus.util.FileUtils;
-import org.codehaus.plexus.util.IOUtil;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.Comparator;
+import java.util.stream.Stream;
 
 public abstract class AbstractDependencyTest {
 
     protected void mkDir(String dirPath) throws IOException {
-        FileUtils.forceMkdir(new File(dirPath));
+        Files.createDirectories(Paths.get(dirPath));
     }
 
     protected void rmDir(String dirPath) throws IOException {
-        FileUtils.deleteDirectory(dirPath);
+        Path dir = Paths.get(dirPath);
+
+        if (Files.exists(dir)) {
+            try (Stream<Path> paths = Files.walk(dir)) {
+                for (Path path : (Iterable<Path>) paths.sorted(Comparator.reverseOrder())::iterator) {
+                    Files.delete(path);
+                }
+            }
+        }
     }
 
     protected void writeFile(String filePath, String content) throws IOException {
-        try (FileOutputStream fs = new FileOutputStream(filePath)) {
-            IOUtil.copy(content, fs);
-        }
+        Files.write(Paths.get(filePath), content.getBytes(StandardCharsets.UTF_8));
     }
 
     protected void removeFile(String filePath) {

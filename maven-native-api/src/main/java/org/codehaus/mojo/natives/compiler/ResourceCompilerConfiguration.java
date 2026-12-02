@@ -26,7 +26,7 @@ package org.codehaus.mojo.natives.compiler;
 import java.io.File;
 
 import org.codehaus.mojo.natives.ConfigurationBase;
-import org.codehaus.plexus.util.FileUtils;
+import org.codehaus.mojo.natives.util.FileUtil;
 
 public class ResourceCompilerConfiguration extends ConfigurationBase {
     private static final File[] EMPTY_FILE_ARRAY = new File[0];
@@ -126,7 +126,8 @@ public class ResourceCompilerConfiguration extends ConfigurationBase {
     public File getOutputFile(File src) {
         String srcPath = src.getPath();
 
-        String destPath = this.getOutputDirectory().getPath() + "/" + FileUtils.basename(srcPath) + "res";
+        String destPath = this.getOutputDirectory().getPath() + "/"
+                + FileUtil.removeExtension(new File(srcPath).getName()) + ".res";
 
         return new File(destPath);
     }

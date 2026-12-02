@@ -34,7 +34,6 @@ import org.codehaus.mojo.natives.NativeBuildException;
 import org.codehaus.mojo.natives.linker.AbstractLinker;
 import org.codehaus.mojo.natives.linker.LinkerConfiguration;
 import org.codehaus.mojo.natives.util.FileUtil;
-import org.codehaus.plexus.util.FileUtils;
 import org.codehaus.plexus.util.cli.Commandline;
 
 /**
@@ -132,7 +131,7 @@ public class CLinker extends AbstractLinker {
         boolean hasUnixLinkage = false;
 
         for (String libFileName : config.getExternalLibFileNames()) {
-            String ext = FileUtils.getExtension(libFileName);
+            String ext = FileUtil.getExtension(libFileName);
 
             if ("o".equals(ext) || "obj".equals(ext) || "lib".equals(ext) || "dylib".equals(ext)) {
                 File libFile = new File(config.getExternalLibDirectory(), libFileName);
@@ -149,10 +148,10 @@ public class CLinker extends AbstractLinker {
         }
 
         for (String libFileName : config.getExternalLibFileNames()) {
-            String ext = FileUtils.getExtension(libFileName);
+            String ext = FileUtil.getExtension(libFileName);
 
             if ("a".equals(ext) || "so".equals(ext) || "sl".equals(ext)) {
-                String libName = FileUtils.removeExtension(libFileName);
+                String libName = FileUtil.removeExtension(libFileName);
 
                 if (libFileName.startsWith("lib")) {
                     libName = libName.substring("lib".length());

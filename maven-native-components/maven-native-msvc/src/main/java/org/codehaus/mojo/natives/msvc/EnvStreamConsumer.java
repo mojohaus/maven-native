@@ -1,9 +1,9 @@
 package org.codehaus.mojo.natives.msvc;
 
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 
-import org.codehaus.plexus.util.StringUtils;
 import org.codehaus.plexus.util.cli.StreamConsumer;
 
 public class EnvStreamConsumer implements StreamConsumer {
@@ -24,7 +24,9 @@ public class EnvStreamConsumer implements StreamConsumer {
         }
 
         if (this.startParsing) {
-            String[] tokens = StringUtils.split(line, "=");
+            String[] tokens = Arrays.stream(line.split("="))
+                    .filter(token -> !token.isEmpty())
+                    .toArray(String[]::new);
             if (tokens.length == 2) {
                 envs.put(tokens[0], tokens[1]);
             }

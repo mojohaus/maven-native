@@ -5,7 +5,6 @@ import java.io.IOException;
 import java.util.Arrays;
 
 import org.codehaus.plexus.util.FileUtils;
-import org.codehaus.plexus.util.StringUtils;
 
 /*
  * Copyright 2001-2004 The Apache Software Foundation.
@@ -84,7 +83,8 @@ public class FileSet {
 
         StringBuilder out = new StringBuilder();
 
-        String[] tokens = StringUtils.split(in, ",");
+        String[] tokens =
+                Arrays.stream(in.split(",")).filter(token -> !token.isEmpty()).toArray(String[]::new);
         for (int i = 0; i < tokens.length; ++i) {
             if (i != 0) {
                 out.append(",");

@@ -3,8 +3,7 @@ package org.codehaus.mojo.natives.test;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-
-import org.codehaus.plexus.util.Os;
+import java.util.Locale;
 
 /**
  * Contains utility methods used by tests.
@@ -31,7 +30,7 @@ public final class TestUtils {
             return null;
         }
 
-        if (Os.isFamily(Os.FAMILY_WINDOWS)) {
+        if (System.getProperty("os.name").toLowerCase(Locale.ROOT).startsWith("windows")) {
             return formWindowsCommandline(origCommandline);
         } else {
             return origCommandline;

@@ -31,7 +31,7 @@ import java.util.List;
 import org.codehaus.mojo.natives.NativeBuildException;
 import org.codehaus.mojo.natives.c.CLinker;
 import org.codehaus.mojo.natives.linker.LinkerConfiguration;
-import org.codehaus.plexus.util.FileUtils;
+import org.codehaus.mojo.natives.util.FileUtil;
 import org.codehaus.plexus.util.cli.Commandline;
 
 @Named("bcc")
@@ -66,7 +66,7 @@ public class BCCLinker extends CLinker {
         }
 
         for (String fileName : config.getExternalLibFileNames()) {
-            if (!"res".equalsIgnoreCase(FileUtils.getExtension(fileName))) {
+            if (!"res".equalsIgnoreCase(FileUtil.getExtension(fileName))) {
                 cl.createArg().setFile(new File(config.getExternalLibDirectory(), fileName));
             }
         }
@@ -82,7 +82,7 @@ public class BCCLinker extends CLinker {
         // res file
         cl.createArg().setValue(",");
         for (String fileName : config.getExternalLibFileNames()) {
-            if ("res".equalsIgnoreCase(FileUtils.getExtension(fileName))) {
+            if ("res".equalsIgnoreCase(FileUtil.getExtension(fileName))) {
                 cl.createArg().setFile(new File(config.getExternalLibDirectory(), fileName));
             }
         }
