@@ -20,6 +20,8 @@
  */
 package org.codehaus.mojo.natives.javah;
 
+import javax.inject.Named;
+
 import java.io.File;
 
 import org.codehaus.mojo.natives.NativeBuildException;
@@ -29,6 +31,7 @@ import org.codehaus.plexus.util.cli.Commandline;
 /**
  * Sun's javah compatible implementation
  */
+@Named("default")
 public class JavahExecutable extends AbstractJavah {
     public JavahExecutable() {}
 
