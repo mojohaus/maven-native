@@ -8,13 +8,6 @@
   </parent>
   <artifactId>maven-native-test</artifactId>
   <name>Maven Native Test</name>
-  <dependencies>
-    <dependency>
-      <groupId>org.codehaus.plexus</groupId>
-      <artifactId>plexus-utils</artifactId>
-      <scope>test</scope>
-    </dependency>
-  </dependencies>
   <build>
     <plugins>
       <plugin>
