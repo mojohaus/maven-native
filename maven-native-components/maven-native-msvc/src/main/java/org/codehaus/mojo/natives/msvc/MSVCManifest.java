@@ -30,12 +30,19 @@ import org.codehaus.mojo.natives.linker.Manifest;
 import org.codehaus.mojo.natives.linker.ManifestConfiguration;
 import org.codehaus.mojo.natives.util.CommandLineUtil;
 import org.codehaus.mojo.natives.util.EnvUtil;
-import org.codehaus.plexus.logging.AbstractLogEnabled;
 import org.codehaus.plexus.util.FileUtils;
 import org.codehaus.plexus.util.cli.Commandline;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 @Named("msvc")
-public class MSVCManifest extends AbstractLogEnabled implements Manifest {
+public class MSVCManifest implements Manifest {
+    private final Logger logger = LoggerFactory.getLogger(getClass());
+
+    protected Logger getLogger() {
+        return logger;
+    }
+
     @Override
     public void run(ManifestConfiguration config) throws NativeBuildException {
         Commandline cl = new Commandline();

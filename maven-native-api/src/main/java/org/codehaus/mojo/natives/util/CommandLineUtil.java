@@ -1,11 +1,11 @@
 package org.codehaus.mojo.natives.util;
 
 import org.codehaus.mojo.natives.NativeBuildException;
-import org.codehaus.plexus.logging.Logger;
 import org.codehaus.plexus.util.cli.CommandLineException;
 import org.codehaus.plexus.util.cli.CommandLineUtils;
 import org.codehaus.plexus.util.cli.Commandline;
 import org.codehaus.plexus.util.cli.DefaultConsumer;
+import org.slf4j.Logger;
 
 public class CommandLineUtil {
     public static void execute(Commandline cl, Logger logger) throws NativeBuildException {

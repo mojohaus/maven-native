@@ -3,25 +3,15 @@ package org.codehaus.mojo.natives.msvc;
 import java.util.Map;
 import java.util.TreeMap;
 
-import org.codehaus.plexus.logging.Logger;
-import org.codehaus.plexus.logging.console.ConsoleLogger;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class MSVC2019EnvFactoryTest {
-    private Logger logger;
-
-    public Logger getLogger() {
-        return logger;
-    }
-
-    @BeforeEach
-    void setUp() {
-        logger = new ConsoleLogger(Logger.LEVEL_INFO, getClass().toString());
-    }
+    private static final Logger logger = LoggerFactory.getLogger(MSVC2019EnvFactoryTest.class);
 
     @Test
     void msvc2019x64Env() {

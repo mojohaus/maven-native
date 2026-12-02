@@ -27,31 +27,25 @@ import javax.inject.Inject;
 import javax.inject.Named;
 import javax.inject.Singleton;
 
-import java.util.HashMap;
 import java.util.Map;
 
 import org.codehaus.mojo.natives.linker.Ranlib;
-import org.codehaus.plexus.logging.AbstractLogEnabled;
-import org.codehaus.plexus.personality.plexus.lifecycle.phase.Initializable;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 @Named("native-ranlib-provider-manager")
 @Singleton
-public class DefaultRanlibManager extends AbstractLogEnabled implements RanlibManager, Initializable {
+public class DefaultRanlibManager implements RanlibManager {
+    private static final Logger LOGGER = LoggerFactory.getLogger(DefaultRanlibManager.class);
+
+    private final Map<String, Ranlib> providers;
+
     @Inject
-    private Map<String, Ranlib> providers;
+    public DefaultRanlibManager(Map<String, Ranlib> providers) {
+        this.providers = providers;
 
-    // ----------------------------------------------------------------------
-    // Component Lifecycle
-    // ----------------------------------------------------------------------
-
-    @Override
-    public void initialize() {
-        if (providers == null) {
-            providers = new HashMap<>();
-        }
-
-        if (providers.size() == 0) {
-            getLogger().warn("No ranlib providers configured.");
+        if (providers.isEmpty()) {
+            LOGGER.warn("No ranlib providers configured.");
         }
     }
 

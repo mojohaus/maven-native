@@ -30,10 +30,16 @@ import java.util.List;
 import org.codehaus.mojo.natives.NativeBuildException;
 import org.codehaus.mojo.natives.util.CommandLineUtil;
 import org.codehaus.mojo.natives.util.EnvUtil;
-import org.codehaus.plexus.logging.AbstractLogEnabled;
 import org.codehaus.plexus.util.cli.Commandline;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
-public abstract class AbstractLinker extends AbstractLogEnabled implements Linker {
+public abstract class AbstractLinker implements Linker {
+    private final Logger logger = LoggerFactory.getLogger(getClass());
+
+    protected Logger getLogger() {
+        return logger;
+    }
 
     protected abstract Commandline createLinkerCommandLine(List<File> objectFiles, LinkerConfiguration config)
             throws NativeBuildException;
