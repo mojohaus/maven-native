@@ -34,11 +34,17 @@ import org.codehaus.mojo.natives.parser.CParser;
 import org.codehaus.mojo.natives.parser.Parser;
 import org.codehaus.mojo.natives.util.CommandLineUtil;
 import org.codehaus.mojo.natives.util.EnvUtil;
-import org.codehaus.plexus.logging.AbstractLogEnabled;
 import org.codehaus.plexus.util.FileUtils;
 import org.codehaus.plexus.util.cli.Commandline;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
-public abstract class AbstractResourceCompiler extends AbstractLogEnabled implements ResourceCompiler {
+public abstract class AbstractResourceCompiler implements ResourceCompiler {
+    private final Logger logger = LoggerFactory.getLogger(getClass());
+
+    protected Logger getLogger() {
+        return logger;
+    }
 
     protected abstract Commandline getCommandLine(ResourceCompilerConfiguration config, File source)
             throws NativeBuildException;

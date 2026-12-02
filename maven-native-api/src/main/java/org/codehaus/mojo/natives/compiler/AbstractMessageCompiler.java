@@ -28,10 +28,16 @@ import java.io.File;
 import org.codehaus.mojo.natives.NativeBuildException;
 import org.codehaus.mojo.natives.util.CommandLineUtil;
 import org.codehaus.mojo.natives.util.EnvUtil;
-import org.codehaus.plexus.logging.AbstractLogEnabled;
 import org.codehaus.plexus.util.cli.Commandline;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
-public abstract class AbstractMessageCompiler extends AbstractLogEnabled implements MessageCompiler {
+public abstract class AbstractMessageCompiler implements MessageCompiler {
+    private final Logger logger = LoggerFactory.getLogger(getClass());
+
+    protected Logger getLogger() {
+        return logger;
+    }
 
     protected abstract Commandline getCommandLine(MessageCompilerConfiguration config, File source)
             throws NativeBuildException;

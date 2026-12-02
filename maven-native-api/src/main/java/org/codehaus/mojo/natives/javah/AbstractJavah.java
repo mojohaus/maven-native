@@ -23,6 +23,13 @@
  */
 package org.codehaus.mojo.natives.javah;
 
-import org.codehaus.plexus.logging.AbstractLogEnabled;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
-public abstract class AbstractJavah extends AbstractLogEnabled implements Javah {}
+public abstract class AbstractJavah implements Javah {
+    private final Logger logger = LoggerFactory.getLogger(getClass());
+
+    protected Logger getLogger() {
+        return logger;
+    }
+}

@@ -27,31 +27,25 @@ import javax.inject.Inject;
 import javax.inject.Named;
 import javax.inject.Singleton;
 
-import java.util.HashMap;
 import java.util.Map;
 
 import org.codehaus.mojo.natives.compiler.MessageCompiler;
-import org.codehaus.plexus.logging.AbstractLogEnabled;
-import org.codehaus.plexus.personality.plexus.lifecycle.phase.Initializable;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 @Named("native-message-compiler-provider-manager")
 @Singleton
-public class DefaultMessageCompilerManager extends AbstractLogEnabled implements MessageCompilerManager, Initializable {
+public class DefaultMessageCompilerManager implements MessageCompilerManager {
+    private static final Logger LOGGER = LoggerFactory.getLogger(DefaultMessageCompilerManager.class);
+
+    private final Map<String, MessageCompiler> providers;
+
     @Inject
-    private Map<String, MessageCompiler> providers;
+    public DefaultMessageCompilerManager(Map<String, MessageCompiler> providers) {
+        this.providers = providers;
 
-    // ----------------------------------------------------------------------
-    // Component Lifecycle
-    // ----------------------------------------------------------------------
-
-    @Override
-    public void initialize() {
-        if (providers == null) {
-            providers = new HashMap<>();
-        }
-
-        if (providers.size() == 0) {
-            getLogger().warn("No compiler providers configured.");
+        if (providers.isEmpty()) {
+            LOGGER.warn("No compiler providers configured.");
         }
     }
 

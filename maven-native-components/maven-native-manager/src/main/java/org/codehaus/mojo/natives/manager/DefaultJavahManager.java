@@ -27,31 +27,25 @@ import javax.inject.Inject;
 import javax.inject.Named;
 import javax.inject.Singleton;
 
-import java.util.HashMap;
 import java.util.Map;
 
 import org.codehaus.mojo.natives.javah.Javah;
-import org.codehaus.plexus.logging.AbstractLogEnabled;
-import org.codehaus.plexus.personality.plexus.lifecycle.phase.Initializable;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 @Named("native-javah-provider-manager")
 @Singleton
-public class DefaultJavahManager extends AbstractLogEnabled implements JavahManager, Initializable {
+public class DefaultJavahManager implements JavahManager {
+    private static final Logger LOGGER = LoggerFactory.getLogger(DefaultJavahManager.class);
+
+    private final Map<String, Javah> providers;
+
     @Inject
-    private Map<String, Javah> providers;
+    public DefaultJavahManager(Map<String, Javah> providers) {
+        this.providers = providers;
 
-    // ----------------------------------------------------------------------
-    // Component Lifecycle
-    // ----------------------------------------------------------------------
-
-    @Override
-    public void initialize() {
-        if (providers == null) {
-            providers = new HashMap<>();
-        }
-
-        if (providers.size() == 0) {
-            getLogger().warn("No linker providers configured.");
+        if (providers.isEmpty()) {
+            LOGGER.warn("No linker providers configured.");
         }
     }
 
