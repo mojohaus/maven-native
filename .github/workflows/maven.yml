@@ -26,4 +26,5 @@ jobs:
     with:
       # package, not compile: the maven-native-generic-c site needs the maven-native-test test-jar
       ff-site-goal: "-DskipTests -P reporting package site site:stage"
-
+      # the jni-macosx IT runs only on macOS
+      macos-pull-requests: true
