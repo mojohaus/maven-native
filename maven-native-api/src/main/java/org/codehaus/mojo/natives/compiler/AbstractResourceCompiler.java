@@ -34,7 +34,7 @@ import org.codehaus.mojo.natives.parser.CParser;
 import org.codehaus.mojo.natives.parser.Parser;
 import org.codehaus.mojo.natives.util.CommandLineUtil;
 import org.codehaus.mojo.natives.util.EnvUtil;
-import org.codehaus.plexus.util.FileUtils;
+import org.codehaus.mojo.natives.util.FileUtil;
 import org.codehaus.plexus.util.cli.Commandline;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -61,7 +61,7 @@ public abstract class AbstractResourceCompiler implements ResourceCompiler {
         List<File> compilerOutputFiles = new ArrayList<>(sourceFiles.length);
 
         for (File src : sourceFiles) {
-            if (!"rc".equals(FileUtils.getExtension(src.getPath()))) {
+            if (!"rc".equals(FileUtil.getExtension(src.getPath()))) {
                 continue;
             }
 

@@ -3,24 +3,14 @@ package org.codehaus.mojo.natives;
 import java.io.File;
 import java.util.List;
 
-import org.codehaus.plexus.util.FileUtils;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class NativeSourcesTest {
+    @TempDir
     File workDirectory;
-
-    @BeforeEach
-    void setUp() throws Exception {
-        workDirectory = new File(getBasedir(), "/target/NativeSourceTest");
-        if (workDirectory.exists()) {
-            FileUtils.deleteDirectory(workDirectory);
-        }
-
-        workDirectory.mkdirs();
-    }
 
     @Test
     void fileNamesOnly() {
@@ -171,9 +161,5 @@ class NativeSourcesTest {
         String[] excludes4 = {"someFile.c", "someFile.cpp"};
         source.setExcludes(excludes4);
         assertEquals(0, source.getFiles().size());
-    }
-
-    private static String getBasedir() {
-        return System.getProperty("basedir", new File("").getAbsolutePath());
     }
 }

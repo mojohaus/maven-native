@@ -24,6 +24,7 @@ import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.ThreadPoolExecutor;
@@ -34,8 +35,7 @@ import org.codehaus.mojo.natives.SourceDependencyAnalyzer;
 import org.codehaus.mojo.natives.parser.Parser;
 import org.codehaus.mojo.natives.util.CommandLineUtil;
 import org.codehaus.mojo.natives.util.EnvUtil;
-import org.codehaus.plexus.util.FileUtils;
-import org.codehaus.plexus.util.Os;
+import org.codehaus.mojo.natives.util.FileUtil;
 import org.codehaus.plexus.util.cli.Commandline;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -123,7 +123,7 @@ public abstract class AbstractCompiler implements Compiler {
         if (fileExtension != null) {
             return fileExtension;
         } else {
-            if (Os.isFamily("windows")) {
+            if (System.getProperty("os.name").toLowerCase(Locale.ROOT).startsWith("windows")) {
                 return "obj";
             } else {
                 return "o";
@@ -146,15 +146,13 @@ public abstract class AbstractCompiler implements Compiler {
         try {
             objectFileExtension = AbstractCompiler.getObjectFileExtension(objectFileExtension);
 
-            // plexus-util requires that we remove all ".." in the the file source, so getCanonicalPath is required
-            // other filename with .. and no extension will throw StringIndexOutOfBoundsException
+            // getCanonicalPath resolves any ".." segments in the source path
+            objectFileName = FileUtil.removeExtension(new File(sourceFile.getCanonicalPath()).getName());
 
-            objectFileName = FileUtils.basename(sourceFile.getCanonicalPath());
-
-            if (objectFileName.charAt(objectFileName.length() - 1) != '.') {
-                objectFileName += "." + objectFileExtension;
-            } else {
+            if (objectFileName.endsWith(".")) {
                 objectFileName += objectFileExtension;
+            } else {
+                objectFileName += "." + objectFileExtension;
             }
         } catch (IOException e) {
             throw new NativeBuildException(

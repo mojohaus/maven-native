@@ -24,7 +24,10 @@ import javax.inject.Inject;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
 
@@ -42,8 +45,6 @@ import org.codehaus.mojo.natives.linker.LinkerConfiguration;
 import org.codehaus.mojo.natives.manager.EnvFactoryManager;
 import org.codehaus.mojo.natives.manager.LinkerManager;
 import org.codehaus.mojo.natives.manager.NoSuchNativeProviderException;
-import org.codehaus.plexus.util.FileUtils;
-import org.codehaus.plexus.util.StringUtils;
 
 /**
  * Link all previously built object and dependent library files into final build artifact
@@ -326,7 +327,9 @@ public class NativeLinkMojo extends AbstractNativeMojo {
     private void attachSecondaryArtifacts() {
         final String[] tokens;
         if (this.linkerSecondaryOutputExtensions != null) {
-            tokens = StringUtils.split(this.linkerSecondaryOutputExtensions, ",");
+            tokens = Arrays.stream(this.linkerSecondaryOutputExtensions.split(","))
+                    .filter(token -> !token.isEmpty())
+                    .toArray(String[]::new);
         } else {
             tokens = new String[0];
         }
@@ -359,8 +362,7 @@ public class NativeLinkMojo extends AbstractNativeMojo {
                 continue;
             }
 
-            String libFileName =
-                    FileUtils.filename(this.getDependencyFile(artifact, true).getPath());
+            String libFileName = this.getDependencyFile(artifact, true).getName();
 
             libList.add(libFileName);
         }
@@ -381,8 +383,7 @@ public class NativeLinkMojo extends AbstractNativeMojo {
                 Artifact artifact = lookupDependencyUsingGroupArtifactIdPair(element);
 
                 if (artifact != null) {
-                    String libFileName = FileUtils.filename(
-                            this.getDependencyFile(artifact, false).getPath());
+                    String libFileName = this.getDependencyFile(artifact, false).getName();
 
                     list.add(libFileName);
                 } else {
@@ -405,7 +406,9 @@ public class NativeLinkMojo extends AbstractNativeMojo {
      */
     private Artifact lookupDependencyUsingGroupArtifactIdPair(String groupArtifactIdPair)
             throws MojoExecutionException {
-        String[] tokens = StringUtils.split(groupArtifactIdPair, ":");
+        String[] tokens = Arrays.stream(groupArtifactIdPair.split(":"))
+                .filter(token -> !token.isEmpty())
+                .toArray(String[]::new);
 
         if (tokens.length != 2) {
             throw new MojoExecutionException("Invalid groupId and artifactId pair: " + groupArtifactIdPair);
@@ -454,7 +457,8 @@ public class NativeLinkMojo extends AbstractNativeMojo {
                     && !artifact.getFile().isDirectory()
                     && (!newLocation.exists()
                             || newLocation.lastModified() <= artifact.getFile().lastModified())) {
-                FileUtils.copyFile(artifact.getFile(), newLocation);
+                Files.createDirectories(newLocation.toPath().getParent());
+                Files.copy(artifact.getFile().toPath(), newLocation.toPath(), StandardCopyOption.REPLACE_EXISTING);
             }
         } catch (IOException ioe) {
             throw new MojoExecutionException(

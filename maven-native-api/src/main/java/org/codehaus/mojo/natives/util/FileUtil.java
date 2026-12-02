@@ -2,8 +2,7 @@ package org.codehaus.mojo.natives.util;
 
 import java.io.File;
 import java.io.IOException;
-
-import org.codehaus.plexus.util.StringUtils;
+import java.util.Arrays;
 
 public class FileUtil {
 
@@ -138,8 +137,33 @@ public class FileUtil {
         return targetFile;
     }
 
+    /**
+     * Returns the extension of a file name or path, without the dot, or an empty string if the last path segment has
+     * none.
+     *
+     * @param fileName file name or path
+     * @return the extension, possibly empty
+     */
+    public static String getExtension(String fileName) {
+        int dot = fileName.lastIndexOf('.');
+
+        return dot > fileName.lastIndexOf(File.separatorChar) ? fileName.substring(dot + 1) : "";
+    }
+
+    /**
+     * Returns a file name or path without its extension and the dot in front of it, unchanged if there is none.
+     *
+     * @param fileName file name or path
+     * @return the name without extension
+     */
+    public static String removeExtension(String fileName) {
+        return getExtension(fileName).isEmpty() ? fileName : fileName.substring(0, fileName.lastIndexOf('.'));
+    }
+
     public static File[] breakPaths(String paths) {
-        String[] tokens = StringUtils.split(paths, ",");
+        String[] tokens = Arrays.stream(paths.split(","))
+                .filter(token -> !token.isEmpty())
+                .toArray(String[]::new);
 
         File[] files = new File[tokens.length];
 

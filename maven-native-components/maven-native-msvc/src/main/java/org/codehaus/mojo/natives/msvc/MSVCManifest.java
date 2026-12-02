@@ -30,7 +30,7 @@ import org.codehaus.mojo.natives.linker.Manifest;
 import org.codehaus.mojo.natives.linker.ManifestConfiguration;
 import org.codehaus.mojo.natives.util.CommandLineUtil;
 import org.codehaus.mojo.natives.util.EnvUtil;
-import org.codehaus.plexus.util.FileUtils;
+import org.codehaus.mojo.natives.util.FileUtil;
 import org.codehaus.plexus.util.cli.Commandline;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -54,10 +54,10 @@ public class MSVCManifest implements Manifest {
 
         int manifestType = 0;
 
-        if ("EXE".equalsIgnoreCase(FileUtils.getExtension(config.getInputFile().getPath()))) {
+        if ("EXE".equalsIgnoreCase(FileUtil.getExtension(config.getInputFile().getPath()))) {
             manifestType = 1;
         } else if ("DLL"
-                .equalsIgnoreCase(FileUtils.getExtension(config.getInputFile().getPath()))) {
+                .equalsIgnoreCase(FileUtil.getExtension(config.getInputFile().getPath()))) {
             manifestType = 2;
         }
 

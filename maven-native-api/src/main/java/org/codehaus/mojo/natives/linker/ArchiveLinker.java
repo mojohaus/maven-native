@@ -25,7 +25,6 @@ import javax.inject.Named;
 import java.io.File;
 import java.util.List;
 
-import org.codehaus.plexus.util.StringUtils;
 import org.codehaus.plexus.util.cli.Commandline;
 
 @Named("ar")
@@ -43,7 +42,7 @@ public class ArchiveLinker extends AbstractLinker {
 
         String executable = EXECUTABLE;
 
-        if (!StringUtils.isBlank(config.getExecutable())) {
+        if (config.getExecutable() != null && !config.getExecutable().trim().isEmpty()) {
             executable = config.getExecutable();
         }
 
