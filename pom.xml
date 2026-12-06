@@ -8,7 +8,7 @@
   </parent>
   <groupId>org.codehaus.mojo.natives</groupId>
   <artifactId>maven-native</artifactId>
-  <version>1.2.2</version>
+  <version>1.2.3-SNAPSHOT</version>
   <packaging>pom</packaging>
   <name>Maven Native</name>
   <developers>
@@ -39,7 +39,7 @@
   <scm>
     <connection>scm:git:https://github.com/mojohaus/maven-native.git</connection>
     <developerConnection>scm:git:ssh://git@github.com/mojohaus/maven-native.git</developerConnection>
-    <tag>1.2.2</tag>
+    <tag>maven-native-1.0-M1</tag>
     <url>https://github.com/mojohaus/maven-native</url>
   </scm>
   <issueManagement>
@@ -48,7 +48,7 @@
   </issueManagement>
   <properties>
     <mavenVersion>3.9.16</mavenVersion>
-    <project.build.outputTimestamp>2026-12-06T01:16:50Z</project.build.outputTimestamp>
+    <project.build.outputTimestamp>2026-12-06T01:17:21Z</project.build.outputTimestamp>
     <scmpublish.content>${project.build.directory}/staging/maven-native</scmpublish.content>
   </properties>
   <dependencyManagement>
