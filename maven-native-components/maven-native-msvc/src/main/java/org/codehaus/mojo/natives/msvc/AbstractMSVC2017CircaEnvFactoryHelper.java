@@ -4,6 +4,7 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Map;
 
 import org.codehaus.mojo.natives.NativeBuildException;
@@ -20,16 +21,16 @@ class AbstractMSVC2017CircaEnvFactoryHelper {
 
     protected File createEnvWrapperFile(File vsInstallDir, String platform) throws IOException {
 
-        File tmpFile = File.createTempFile("msenv", ".bat");
+        Path tmpFile = Files.createTempFile("msenv", ".bat");
 
         String buffer = "@echo off\r\n"
                 + "call \"" + vsInstallDir + "\""
                 + "\\VC\\Auxiliary\\Build\\vcvarsall.bat " + platform + "\r\n"
                 + "echo " + EnvStreamConsumer.START_PARSING_INDICATOR + "\r\n"
                 + "set\r\n";
-        Files.write(tmpFile.toPath(), buffer.getBytes(StandardCharsets.UTF_8));
+        Files.write(tmpFile, buffer.getBytes(StandardCharsets.UTF_8));
 
-        return tmpFile;
+        return tmpFile.toFile();
     }
 
     protected Map<String, String> executeCommandLine(Commandline command) throws NativeBuildException {

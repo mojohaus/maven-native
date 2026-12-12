@@ -4,6 +4,7 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Map;
 
 import org.codehaus.mojo.natives.AbstractEnvFactory;
@@ -80,7 +81,7 @@ public abstract class AbstractMSVCEnvFactory extends AbstractEnvFactory {
 
     protected File createEnvWrapperFile(File vsInstallDir, String platform) throws IOException {
 
-        File tmpFile = File.createTempFile("msenv", ".bat");
+        Path tmpFile = Files.createTempFile("msenv", ".bat");
 
         String buffer = "@echo off\r\n"
                 + "call \"" + vsInstallDir + "\"" + "\\VC\\vcvarsall.bat "
@@ -88,8 +89,8 @@ public abstract class AbstractMSVCEnvFactory extends AbstractEnvFactory {
                 + "echo " + EnvStreamConsumer.START_PARSING_INDICATOR + "\r\n"
                 + "set\n\r";
 
-        Files.write(tmpFile.toPath(), buffer.getBytes(StandardCharsets.UTF_8));
+        Files.write(tmpFile, buffer.getBytes(StandardCharsets.UTF_8));
 
-        return tmpFile;
+        return tmpFile.toFile();
     }
 }
