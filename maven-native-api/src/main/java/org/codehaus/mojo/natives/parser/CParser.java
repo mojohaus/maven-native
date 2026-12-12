@@ -18,7 +18,8 @@ package org.codehaus.mojo.natives.parser;
 
 import java.io.IOException;
 import java.io.Reader;
-import java.util.Vector;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * A parser that extracts #include statements from a Reader.
@@ -27,7 +28,7 @@ import java.util.Vector;
  * @author Curt Arnold
  */
 public final class CParser extends AbstractParser implements Parser {
-    private final Vector<String> includes = new Vector<>();
+    private final List<String> includes = new ArrayList<>();
 
     private AbstractParserState newLineState;
 
@@ -62,16 +63,12 @@ public final class CParser extends AbstractParser implements Parser {
 
     @Override
     public void addFilename(String include) {
-        includes.addElement(include);
+        includes.add(include);
     }
 
     @Override
     public String[] getIncludes() {
-        String[] retval = new String[includes.size()];
-
-        includes.copyInto(retval);
-
-        return retval;
+        return includes.toArray(new String[0]);
     }
 
     @Override
@@ -81,7 +78,7 @@ public final class CParser extends AbstractParser implements Parser {
 
     @Override
     public void parse(Reader reader) throws IOException {
-        includes.setSize(0);
+        includes.clear();
 
         super.parse(reader);
     }

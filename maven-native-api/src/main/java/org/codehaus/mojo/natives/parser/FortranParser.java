@@ -18,7 +18,8 @@ package org.codehaus.mojo.natives.parser;
 
 import java.io.IOException;
 import java.io.Reader;
-import java.util.Vector;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * A parser that extracts INCLUDE statements from a Reader.
@@ -29,7 +30,7 @@ public final class FortranParser extends AbstractParser implements Parser {
     /**
      * List of included filenames.
      */
-    private final Vector<String> includes = new Vector<>();
+    private final List<String> includes = new ArrayList<>();
 
     /**
      * State that starts consuming content at the beginning of a line.
@@ -59,7 +60,7 @@ public final class FortranParser extends AbstractParser implements Parser {
      */
     @Override
     public void addFilename(final String include) {
-        includes.addElement(include);
+        includes.add(include);
     }
 
     /**
@@ -69,9 +70,7 @@ public final class FortranParser extends AbstractParser implements Parser {
      */
     @Override
     public String[] getIncludes() {
-        String[] retval = new String[includes.size()];
-        includes.copyInto(retval);
-        return retval;
+        return includes.toArray(new String[0]);
     }
 
     /**
@@ -92,7 +91,7 @@ public final class FortranParser extends AbstractParser implements Parser {
      */
     @Override
     public void parse(final Reader reader) throws IOException {
-        includes.setSize(0);
+        includes.clear();
         super.parse(reader);
     }
 }
