@@ -29,6 +29,7 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.io.Reader;
 import java.util.ArrayList;
+import java.util.List;
 
 import org.codehaus.mojo.natives.parser.Parser;
 
@@ -52,7 +53,7 @@ public class Dependency {
     /**
      * Field dependencies
      */
-    private java.util.List<Dependency> dependencies;
+    private List<Dependency> dependencies;
 
     private Parser parser;
 
@@ -222,9 +223,9 @@ public class Dependency {
     /**
      * Method getDependencies
      */
-    public java.util.List<Dependency> getDependencies() {
+    public List<Dependency> getDependencies() {
         if (this.dependencies == null) {
-            this.dependencies = new java.util.ArrayList<>();
+            this.dependencies = new ArrayList<>();
         }
 
         return this.dependencies;

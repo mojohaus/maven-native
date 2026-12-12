@@ -1,8 +1,10 @@
 package org.codehaus.mojo.natives.plugin;
 
 import java.io.File;
+import java.lang.reflect.Method;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 import org.apache.maven.api.plugin.testing.InjectMojo;
@@ -72,10 +74,10 @@ class NativeUnZipIncMojoTest {
         mojo.project.setArtifacts(allArtifacts);
 
         // Use reflection to access the private getIncZipDependencies method
-        java.lang.reflect.Method method = NativeUnZipIncMojo.class.getDeclaredMethod("getIncZipDependencies");
+        Method method = NativeUnZipIncMojo.class.getDeclaredMethod("getIncZipDependencies");
         method.setAccessible(true);
         @SuppressWarnings("unchecked")
-        java.util.List<Artifact> incZipDeps = (java.util.List<Artifact>) method.invoke(mojo);
+        List<Artifact> incZipDeps = (List<Artifact>) method.invoke(mojo);
 
         // Verify that both direct and transitive inczip dependencies are included
         assertNotNull(incZipDeps);
