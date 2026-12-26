@@ -176,5 +176,16 @@
         </plugins>
       </build>
     </profile>
+    <profile>
+      <!-- JDK 28 disables the serialization constructor used by Objenesis for mocks.
+           Remove when the test harness uses an Objenesis release with easymock/objenesis#555. -->
+      <id>jdk28-objenesis</id>
+      <activation>
+        <jdk>[28,)</jdk>
+      </activation>
+      <properties>
+        <argLine>-Djdk.reflect.allowNonSerializableConstruction=true</argLine>
+      </properties>
+    </profile>
   </profiles>
 </project>
