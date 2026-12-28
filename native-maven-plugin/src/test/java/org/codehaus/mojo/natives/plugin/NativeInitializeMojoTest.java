@@ -1,6 +1,5 @@
 package org.codehaus.mojo.natives.plugin;
 
-import java.io.File;
 import java.util.HashMap;
 
 import org.apache.maven.api.plugin.testing.InjectMojo;
@@ -65,9 +64,5 @@ class NativeInitializeMojoTest {
 
         // When skip is true, the final name should not be changed
         assertEquals(originalFinalName, mojo.project.getBuild().getFinalName());
-    }
-
-    private static String getBasedir() {
-        return System.getProperty("basedir", new File("").getAbsolutePath());
     }
 }
