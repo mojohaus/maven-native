@@ -1,7 +1,5 @@
 package org.codehaus.mojo.natives.plugin;
 
-import java.io.File;
-
 import org.apache.maven.api.plugin.testing.InjectMojo;
 import org.apache.maven.api.plugin.testing.MojoTest;
 import org.apache.maven.artifact.Artifact;
@@ -34,9 +32,5 @@ class NativeRanlibMojoTest {
         mojo.getProject().setArtifact(artifact);
 
         mojo.execute();
-    }
-
-    private static String getBasedir() {
-        return System.getProperty("basedir", new File("").getAbsolutePath());
     }
 }

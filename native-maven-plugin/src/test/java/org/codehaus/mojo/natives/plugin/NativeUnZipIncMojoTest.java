@@ -1,6 +1,5 @@
 package org.codehaus.mojo.natives.plugin;
 
-import java.io.File;
 import java.lang.reflect.Method;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -101,9 +100,5 @@ class NativeUnZipIncMojoTest {
         assertTrue(hasDirectInczip, "Should include direct inczip dependency");
         assertTrue(hasTransitiveInczip, "Should include transitive inczip dependency");
         assertFalse(hasJar, "Should not include jar dependency");
-    }
-
-    private static String getBasedir() {
-        return System.getProperty("basedir", new File("").getAbsolutePath());
     }
 }
