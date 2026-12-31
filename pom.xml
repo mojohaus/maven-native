@@ -47,6 +47,8 @@
     <url>https://github.com/mojohaus/maven-native/issues/</url>
   </issueManagement>
   <properties>
+    <!-- Mojo Parent 98 pins Groovy 4.0.33, which cannot read JDK 28 class files. -->
+    <maven-invoker-plugin.groovy.version>4.0.34</maven-invoker-plugin.groovy.version>
     <mavenVersion>3.9.16</mavenVersion>
     <project.build.outputTimestamp>2026-12-06T01:17:21Z</project.build.outputTimestamp>
     <scmpublish.content>${project.build.directory}/staging/maven-native</scmpublish.content>
