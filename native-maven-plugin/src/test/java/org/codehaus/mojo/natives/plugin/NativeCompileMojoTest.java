@@ -19,12 +19,6 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 class NativeCompileMojoTest {
     @Test
     @InjectMojo(goal = "compile", pom = "src/test/resources/compiler/plugin-config.xml")
-    void mojoLookup(NativeCompileMojo mojo) throws Exception {
-        assertNotNull(mojo);
-    }
-
-    @Test
-    @InjectMojo(goal = "compile", pom = "src/test/resources/compiler/plugin-config.xml")
     void sources(NativeCompileMojo mojo) throws Exception {
         assertNotNull(mojo);
 
