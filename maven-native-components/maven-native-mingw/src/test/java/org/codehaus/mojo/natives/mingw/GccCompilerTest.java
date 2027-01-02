@@ -7,7 +7,6 @@ import org.codehaus.plexus.util.cli.Commandline;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import static org.codehaus.mojo.natives.test.TestUtils.formPlatformCommandline;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 
 class GccCompilerTest {
@@ -32,7 +31,7 @@ class GccCompilerTest {
     void simpleCompilation() {
         Commandline cl = compiler.getCommandLine(sourceFile, objectFile, config);
         String[] expected = new String[] {"gcc", simpleArgv[0], simpleArgv[1], simpleArgv[2], simpleArgv[3]};
-        assertArrayEquals(formPlatformCommandline(expected), cl.getCommandline());
+        assertArrayEquals(expected, cl.getRawCommandline());
     }
 
     @Test
@@ -40,7 +39,7 @@ class GccCompilerTest {
         this.config.setExecutable("cc");
         Commandline cl = compiler.getCommandLine(sourceFile, objectFile, config);
         String[] expected = new String[] {"cc", simpleArgv[0], simpleArgv[1], simpleArgv[2], simpleArgv[3]};
-        assertArrayEquals(formPlatformCommandline(expected), cl.getCommandline());
+        assertArrayEquals(expected, cl.getRawCommandline());
     }
 
     @Test
@@ -52,7 +51,7 @@ class GccCompilerTest {
 
         String[] expected =
                 new String[] {"gcc", "-s1", "-s2", simpleArgv[0], simpleArgv[1], simpleArgv[2], simpleArgv[3]};
-        assertArrayEquals(formPlatformCommandline(expected), cl.getCommandline());
+        assertArrayEquals(expected, cl.getRawCommandline());
     }
 
     @Test
@@ -65,7 +64,7 @@ class GccCompilerTest {
 
         String[] expected =
                 new String[] {"gcc", "-Ip1", "-Ip2", simpleArgv[0], simpleArgv[1], simpleArgv[2], simpleArgv[3]};
-        assertArrayEquals(formPlatformCommandline(expected), cl.getCommandline());
+        assertArrayEquals(expected, cl.getRawCommandline());
     }
 
     @Test
@@ -83,7 +82,7 @@ class GccCompilerTest {
         String[] expected = new String[] {
             "gcc", "-Ip1", "-Ip2", "-Isp1", "-Isp2", simpleArgv[0], simpleArgv[1], simpleArgv[2], simpleArgv[3]
         };
-        assertArrayEquals(formPlatformCommandline(expected), cl.getCommandline());
+        assertArrayEquals(expected, cl.getRawCommandline());
     }
 
     @Test
@@ -111,7 +110,7 @@ class GccCompilerTest {
             simpleArgv[2],
             simpleArgv[3]
         };
-        assertArrayEquals(formPlatformCommandline(expected), cl.getCommandline());
+        assertArrayEquals(expected, cl.getRawCommandline());
     }
 
     @Test
@@ -143,6 +142,6 @@ class GccCompilerTest {
             "-e1",
             "-e2"
         };
-        assertArrayEquals(formPlatformCommandline(expected), cl.getCommandline());
+        assertArrayEquals(expected, cl.getRawCommandline());
     }
 }

@@ -30,7 +30,6 @@ import org.codehaus.plexus.util.cli.Commandline;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import static org.codehaus.mojo.natives.test.TestUtils.formPlatformCommandline;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 
 class CobolCompilerTest {
@@ -55,7 +54,7 @@ class CobolCompilerTest {
         Commandline cl = compiler.getCommandLine(sourceFile, objectFile, config);
 
         String[] expected = new String[] {"cobc", simpleArgv[0], simpleArgv[1], simpleArgv[2], simpleArgv[3]};
-        assertArrayEquals(formPlatformCommandline(expected), cl.getCommandline());
+        assertArrayEquals(expected, cl.getRawCommandline());
     }
 
     @Test
@@ -63,7 +62,7 @@ class CobolCompilerTest {
         this.config.setExecutable("cobc-alt");
         Commandline cl = compiler.getCommandLine(sourceFile, objectFile, config);
         String[] expected = new String[] {"cobc-alt", simpleArgv[0], simpleArgv[1], simpleArgv[2], simpleArgv[3]};
-        assertArrayEquals(formPlatformCommandline(expected), cl.getCommandline());
+        assertArrayEquals(expected, cl.getRawCommandline());
     }
 
     @Test
@@ -75,7 +74,7 @@ class CobolCompilerTest {
 
         String[] expected =
                 new String[] {"cobc", "-s1", "-s2", simpleArgv[0], simpleArgv[1], simpleArgv[2], simpleArgv[3]};
-        assertArrayEquals(formPlatformCommandline(expected), cl.getCommandline());
+        assertArrayEquals(expected, cl.getRawCommandline());
     }
 
     @Test
@@ -88,7 +87,7 @@ class CobolCompilerTest {
 
         String[] expected =
                 new String[] {"cobc", "-Ip1", "-Ip2", simpleArgv[0], simpleArgv[1], simpleArgv[2], simpleArgv[3]};
-        assertArrayEquals(formPlatformCommandline(expected), cl.getCommandline());
+        assertArrayEquals(expected, cl.getRawCommandline());
     }
 
     @Test
@@ -106,7 +105,7 @@ class CobolCompilerTest {
         String[] expected = new String[] {
             "cobc", "-Ip1", "-Ip2", "-Isp1", "-Isp2", simpleArgv[0], simpleArgv[1], simpleArgv[2], simpleArgv[3]
         };
-        assertArrayEquals(formPlatformCommandline(expected), cl.getCommandline());
+        assertArrayEquals(expected, cl.getRawCommandline());
     }
 
     @Test
@@ -134,7 +133,7 @@ class CobolCompilerTest {
             simpleArgv[2],
             simpleArgv[3]
         };
-        assertArrayEquals(formPlatformCommandline(expected), cl.getCommandline());
+        assertArrayEquals(expected, cl.getRawCommandline());
     }
 
     @Test
@@ -166,6 +165,6 @@ class CobolCompilerTest {
             "-e1",
             "-e2"
         };
-        assertArrayEquals(formPlatformCommandline(expected), cl.getCommandline());
+        assertArrayEquals(expected, cl.getRawCommandline());
     }
 }

@@ -7,7 +7,6 @@ import org.codehaus.plexus.util.cli.Commandline;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import static org.codehaus.mojo.natives.test.TestUtils.formPlatformCommandline;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 
 class MSVCCompilerTest {
@@ -31,7 +30,7 @@ class MSVCCompilerTest {
     void simpleCompilation() {
         Commandline cl = compiler.getCommandLine(sourceFile, objectFile, config);
         String[] expected = new String[] {"cl.exe", simpleArgv[0], simpleArgv[1], simpleArgv[2]};
-        assertArrayEquals(formPlatformCommandline(expected), cl.getCommandline());
+        assertArrayEquals(expected, cl.getRawCommandline());
     }
 
     @Test
@@ -48,6 +47,6 @@ class MSVCCompilerTest {
 
         String[] expected =
                 new String[] {"cl.exe", "-s1", "-s2", "-Ip1", "-Ip2", simpleArgv[0], simpleArgv[1], simpleArgv[2]};
-        assertArrayEquals(formPlatformCommandline(expected), cl.getCommandline());
+        assertArrayEquals(expected, cl.getRawCommandline());
     }
 }

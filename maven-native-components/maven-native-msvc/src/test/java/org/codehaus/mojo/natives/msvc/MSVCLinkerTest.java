@@ -10,7 +10,6 @@ import org.codehaus.plexus.util.cli.Commandline;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import static org.codehaus.mojo.natives.test.TestUtils.formPlatformCommandline;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -53,7 +52,7 @@ class MSVCLinkerTest {
     void simpleLinkerCommand() {
         Commandline cl = this.getCommandline();
         String[] expected = new String[] {"link.exe", "/out:" + config.getOutputFile(), "source1.obj", "source2.obj"};
-        assertArrayEquals(formPlatformCommandline(expected), cl.getCommandline());
+        assertArrayEquals(expected, cl.getRawCommandline());
     }
 
     // ///////////////////////// HELPERS //////////////////////////////////////
