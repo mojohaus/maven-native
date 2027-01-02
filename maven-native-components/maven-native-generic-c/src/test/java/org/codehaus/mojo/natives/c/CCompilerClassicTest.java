@@ -6,7 +6,6 @@ import org.codehaus.mojo.natives.compiler.CompilerConfiguration;
 import org.codehaus.plexus.util.cli.Commandline;
 import org.junit.jupiter.api.Test;
 
-import static org.codehaus.mojo.natives.test.TestUtils.formPlatformCommandline;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 
 class CCompilerClassicTest {
@@ -21,6 +20,6 @@ class CCompilerClassicTest {
         CCompilerClassic compiler = new CCompilerClassic();
         Commandline cl = compiler.getCommandLine(new File("source.c"), new File("object.o"), config);
         String[] expected = new String[] {"gcc", "-oobject.o", "-c", "source.c"};
-        assertArrayEquals(formPlatformCommandline(expected), cl.getCommandline());
+        assertArrayEquals(expected, cl.getRawCommandline());
     }
 }
