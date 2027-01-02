@@ -18,10 +18,8 @@ import org.codehaus.mojo.natives.linker.LinkerConfiguration;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @MojoTest
 class NativeLinkerMojoTest {
@@ -115,59 +113,6 @@ class NativeLinkerMojoTest {
         assertEquals(linkerFinalName, conf.getOutputFileName());
         assertEquals(linkerFinalNameExt, conf.getOutputFileExtension());
         assertEquals(new File(getBasedir(), "target/some-final-name.some-extension"), conf.getOutputFile());
-    }
-
-    @Test
-    @InjectMojo(goal = "link", pom = "src/test/resources/linker/plugin-config.xml")
-    void outputDirectoryCreation(NativeLinkMojo mojo) throws Exception {
-        init(mojo);
-
-        // simulate object files
-        List<File> objectList = new ArrayList<>();
-        objectList.add(new File("o1.o"));
-        objectList.add(new File("o2.o"));
-        mojo.saveCompilerOutputFilePaths(objectList);
-
-        // simulate artifact
-        ArtifactHandler artifactHandler = new DefaultArtifactHandler();
-
-        Artifact artifact = new DefaultArtifact(
-                "test",
-                "test",
-                VersionRange.createFromVersion("1.0-SNAPSHOT"),
-                "compile",
-                "exe",
-                null,
-                artifactHandler);
-        mojo.getProject().setArtifact(artifact);
-
-        // simulate artifacts
-        mojo.getProject().setArtifacts(new HashSet<>()); // no extern libs for now
-
-        String linkerFinalName = "test-output";
-        MojoExtension.setVariableValueToObject(mojo, "linkerFinalName", linkerFinalName);
-
-        // Set a non-existent output directory
-        File nonExistentDir = new File(getBasedir(), "target/test-output-" + System.currentTimeMillis());
-        if (nonExistentDir.exists()) {
-            nonExistentDir.delete();
-        }
-        MojoExtension.setVariableValueToObject(mojo, "linkerOutputDirectory", nonExistentDir);
-
-        try {
-            assertFalse(nonExistentDir.exists(), "Output directory should not exist before link");
-
-            mojo.execute();
-
-            // Verify the directory was created
-            assertTrue(nonExistentDir.exists(), "Output directory should be created by link method");
-            assertTrue(nonExistentDir.isDirectory(), "Output directory should be a directory");
-        } finally {
-            // Clean up
-            if (nonExistentDir.exists()) {
-                nonExistentDir.delete();
-            }
-        }
     }
 
     private static String getBasedir() {

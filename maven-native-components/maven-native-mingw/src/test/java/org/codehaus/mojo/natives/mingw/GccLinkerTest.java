@@ -1,6 +1,7 @@
 package org.codehaus.mojo.natives.mingw;
 
 import java.io.File;
+import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -10,8 +11,10 @@ import org.codehaus.mojo.natives.linker.LinkerConfiguration;
 import org.codehaus.plexus.util.cli.Commandline;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class GccLinkerTest {
@@ -69,11 +72,17 @@ class GccLinkerTest {
     }
 
     @Test
-    void linkerResponseFile() {
+    void linkerResponseFile(@TempDir File directory) throws Exception {
         this.config.setUsingLinkerResponseFile(true);
-        this.config.setWorkingDirectory(new File(getBasedir(), "target"));
+        this.config.setWorkingDirectory(directory);
         Commandline cl = this.getCommandline();
-        assertTrue(cl.toString().contains("@objectsFile"));
+
+        List<String> arguments = Arrays.asList(cl.getArguments());
+        assertTrue(arguments.contains("@objectsFile"));
+        assertFalse(arguments.contains("source1.o"));
+        assertEquals(
+                Arrays.asList("source1.o", "source2.o"),
+                Files.readAllLines(new File(directory, "objectsFile").toPath()));
     }
 
     @Test

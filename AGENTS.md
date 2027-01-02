@@ -12,7 +12,7 @@ mvn -B -P run-its verify -pl native-maven-plugin -am
 mvn -B -P run-its verify -pl native-maven-plugin -am -DskipTests -Dinvoker.test=jni-linux
 ```
 
-JUnit 5 `@MojoTest` and `@InjectMojo` fixtures use noop tools. For real toolchains use the plugin’s Invoker profile above. Report OS, JDK, provider and executed or skipped ITs. Check shared CI matrix exclusions on pushes.
+Follow [TESTS.md](TESTS.md) whenever you add, change or review a test. JUnit 5 `@MojoTest` and `@InjectMojo` fixtures use noop tools. For real toolchains use the plugin’s Invoker profile above. Report OS, JDK, provider and executed or skipped ITs. Check shared CI matrix exclusions on pushes.
 
 - Under `native-maven-plugin/src/it`, check OS selection in `invoker.properties` and assertions in `verify.groovy`. Include relative module and parent paths for Maven 4. Set `-Dnative.plugin.version` for manual builds.
 - Linux needs gcc, ar and ranlib. Check static and dynamic executable output in linkages, headers, exported symbols and native calls in JNI. Check macOS dylib fixtures and Windows MSVC selection (`selector.groovy`, VSnnnCOMNTOOLS).

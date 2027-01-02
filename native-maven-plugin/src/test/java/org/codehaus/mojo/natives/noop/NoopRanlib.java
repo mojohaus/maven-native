@@ -15,6 +15,17 @@ import org.codehaus.mojo.natives.linker.Ranlib;
 @Singleton
 public class NoopRanlib implements Ranlib {
 
+    private File file;
+
     @Override
-    public void run(File file) throws NativeBuildException {}
+    public void run(File file) throws NativeBuildException {
+        this.file = file;
+    }
+
+    /**
+     * @return the file of the last call
+     */
+    public File getFile() {
+        return file;
+    }
 }

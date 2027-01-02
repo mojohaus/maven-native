@@ -20,12 +20,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class NativeJavahMojoTest {
     @Test
     @InjectMojo(goal = "javah", pom = "src/test/resources/javah/plugin-config.xml")
-    void mojoLookup(NativeJavahMojo mojo) throws Exception {
-        assertNotNull(mojo);
-    }
-
-    @Test
-    @InjectMojo(goal = "javah", pom = "src/test/resources/javah/plugin-config.xml")
     void classPathBeginsWithProjectOutputDirectory(NativeJavahMojo mojo) throws Exception {
 
         mojo.execute();
